@@ -38,8 +38,12 @@ if (shots.length === 0) fail('screenshots/: no image files (buildDossier needs a
 
 // Start from a clean output directory so a second run cannot inherit
 // stale files from an earlier tree (and so two runs are byte-identical).
-rmSync(outDir, { recursive: true, force: true });
+// Clear only the directory's CONTENTS, never the directory itself:
+// the grader mounts /output, and removing the mount point breaks the run.
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
 cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
