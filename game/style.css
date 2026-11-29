@@ -1,0 +1,81 @@
+/* FALLWARD — HUD, hotbar and overlay styling. All art is procedural canvas;
+   this stylesheet only lays out the interface chrome. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1030; }
+body { font-family: "Trebuchet MS", Verdana, sans-serif; color: #fff; }
+#game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud-top {
+  position: absolute; top: 14px; left: 16px; right: 16px;
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,.7);
+}
+#gravity.flipped { color: #ffd75e; }
+#tether-wrap {
+  position: absolute; top: 48px; left: 16px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: bold; letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+#tether-bar {
+  width: 180px; height: 12px; border: 2px solid #fff;
+  background: rgba(0,0,0,.45); border-radius: 6px; overflow: hidden;
+}
+#tether-fill { height: 100%; width: 100%; background: #59d8ff; transition: width .12s linear; }
+#tether-fill.low { background: #ff5e5e; }
+#crosshair {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: 28px; font-weight: bold; color: rgba(255,255,255,.9);
+  text-shadow: 0 0 4px #000;
+}
+#hint {
+  position: absolute; bottom: 92px; left: 0; right: 0; text-align: center;
+  font-size: 14px; letter-spacing: 1px; color: rgba(255,255,255,.85);
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+#hotbar {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px;
+}
+.slot {
+  width: 72px; height: 64px; border: 3px solid rgba(255,255,255,.55);
+  border-radius: 8px; background: rgba(10,10,30,.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: bold; white-space: nowrap;
+}
+.slot .swatch { width: 30px; height: 30px; border: 2px solid rgba(255,255,255,.8); border-radius: 4px; margin-bottom: 3px; }
+.slot.selected { border-color: #ffd75e; background: rgba(80,60,0,.65); box-shadow: 0 0 14px rgba(255,215,94,.8); }
+#toast {
+  position: absolute; top: 96px; left: 0; right: 0; text-align: center;
+  font-size: 22px; font-weight: bold; color: #ffd75e;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8);
+}
+
+.overlay {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 120%, rgba(255,150,60,.55), rgba(20,8,50,.82) 70%);
+  padding: 24px; z-index: 10;
+}
+.overlay h1 {
+  font-size: 84px; letter-spacing: 10px; color: #ffd75e;
+  text-shadow: 0 0 30px rgba(255,170,40,.8), 0 4px 0 rgba(0,0,0,.4);
+}
+.overlay .tagline { font-size: 26px; letter-spacing: 4px; color: #cfe8ff; margin: 6px 0 22px; }
+.overlay .story { max-width: 560px; font-size: 18px; line-height: 1.5; color: #fff; }
+.overlay .controls { list-style: none; margin: 20px 0; font-size: 16px; line-height: 1.9; color: #e8e8ff; }
+.overlay .controls b { color: #ffd75e; }
+.overlay button {
+  pointer-events: auto; cursor: pointer; margin-top: 10px;
+  font-size: 24px; font-weight: bold; letter-spacing: 3px;
+  color: #201040; background: #ffd75e; border: none; border-radius: 10px;
+  padding: 14px 44px; box-shadow: 0 6px 0 #a67c00, 0 10px 24px rgba(0,0,0,.5);
+}
+.overlay button:active { transform: translateY(4px); box-shadow: 0 2px 0 #a67c00; }
+.overlay .fine { margin-top: 18px; font-size: 14px; color: #cfe8ff; }
+#win { background: radial-gradient(ellipse at 50% 20%, rgba(255,220,120,.75), rgba(20,8,50,.75) 70%); }
+#win-score { font-size: 22px; font-weight: bold; color: #ffd75e; }
+#lose { background: radial-gradient(ellipse at 50% 120%, rgba(60,20,90,.7), rgba(5,2,15,.9) 70%); }
