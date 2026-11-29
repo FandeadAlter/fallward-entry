@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FALLWARD — the sky is the floor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div id="score">SCORE 0</div>
+    <div id="shards">SUNSHARDS 0 / 9</div>
+    <div id="gravity">GRAVITY DOWN</div>
+  </div>
+  <div id="tether-wrap">
+    <div id="tether-label">TETHER</div>
+    <div id="tether-bar"><div id="tether-fill"></div></div>
+  </div>
+  <div id="crosshair">+</div>
+  <div id="hint">G flip &nbsp;·&nbsp; Q quake &nbsp;·&nbsp; R restart &nbsp;·&nbsp; click place &nbsp;·&nbsp; right-click remove</div>
+  <div id="hotbar"></div>
+  <div id="toast"></div>
+</div>
+
+<div id="title" class="overlay">
+  <h1>FALLWARD</h1>
+  <p class="tagline">the sky is the floor</p>
+  <p class="story">Two islands hang in the dawn sky. One pulls you down.
+  The other pulls you <b>up</b>. Flip gravity, build a bridge between them,
+  and gather all 9 golden sunshards to restore the dawn.</p>
+  <ul class="controls">
+    <li><b>WASD</b> move &nbsp; <b>mouse</b> look</li>
+    <li><b>click</b> place block &nbsp; <b>right-click / X</b> remove</li>
+    <li><b>1–6</b> choose block &nbsp; <b>G</b> flip gravity &nbsp; <b>Q</b> quake</li>
+    <li><b>R</b> restart</li>
+  </ul>
+  <button id="start-btn">START</button>
+  <p class="fine">Watch your tether — it drains while gravity is flipped.</p>
+</div>
+
+<div id="win" class="overlay hidden">
+  <h1>DAWN RESTORED</h1>
+  <p class="tagline">all 9 sunshards gathered — the sun rises again</p>
+  <p id="win-score" class="story"></p>
+  <button id="again-btn">PLAY AGAIN</button>
+</div>
+
+<div id="lose" class="overlay hidden">
+  <h1>THE TETHER SNAPPED</h1>
+  <p class="story">You drifted too far from the dawn. Your shards are kept for the score.</p>
+  <button id="retry-btn">TRY AGAIN</button>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
